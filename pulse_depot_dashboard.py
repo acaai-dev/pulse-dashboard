@@ -3115,7 +3115,7 @@ def style_agent_timeline(df: pd.DataFrame):
 
     return (
         df.style
-        .applymap(color_action, subset=["agent_action"])
+        .map(color_action, subset=["agent_action"])
         .format({
             "future_pressure": "{:.2f}",
             "reserve_target_kwh": "{:.1f}",
