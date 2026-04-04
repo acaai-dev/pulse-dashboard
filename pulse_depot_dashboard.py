@@ -3147,8 +3147,8 @@ def style_priority_queue(df: pd.DataFrame):
 
     return (
         df.style
-        .applymap(color_deadline_risk, subset=["Deadline Risk"])
-        .applymap(color_urgency, subset=["Urgency"])
+        .map(color_deadline_risk, subset=["Deadline Risk"])
+        .map(color_urgency, subset=["Urgency"])
         .format({
             "Allocated kW": "{:.1f}",
             "Urgency": "{:.1f}",
@@ -3170,7 +3170,7 @@ def style_scarcity_timeline(df: pd.DataFrame):
 
     return (
         df.style
-        .applymap(color_state, subset=["State"])
+        .map(color_state, subset=["State"])
         .format({"Scarcity Pressure": "{:.2f}"})
     )
 
@@ -3512,7 +3512,7 @@ def style_decision_table(df: pd.DataFrame):
             return "background-color: #52c41a; color: black;"
         return ""
 
-    return df.style.applymap(color_status, subset=["Status"])
+    return df.style.map(color_status, subset=["Status"])
 
 def build_override_timeline_df(mesh_result: dict) -> pd.DataFrame:
     trace_df = mesh_result["trace_df"].copy()
@@ -5678,9 +5678,9 @@ if not latest_mesh_rows.empty:
 
     styled_mesh_debug = (
         mesh_debug_df.style
-        .applymap(highlight_wait, subset=["Wait Steps"])
-        .applymap(highlight_factor, subset=["Mesh Factor"])
-        .applymap(highlight_shortage, subset=["Shortage kW"])
+        .map(highlight_wait, subset=["Wait Steps"])
+        .map(highlight_factor, subset=["Mesh Factor"])
+        .map(highlight_shortage, subset=["Shortage kW"])
         .format({
             "Desired kW": "{:.1f}",
             "Allocated kW": "{:.1f}",
@@ -6125,9 +6125,9 @@ if not mesh_non_site_rows.empty:
 
     styled_starvation_df = (
         starvation_df.style
-        .applymap(highlight_max_wait, subset=["Max Wait Steps"])
-        .applymap(highlight_shortage, subset=["Avg Shortage kW", "Max Shortage kW"])
-        .applymap(highlight_factor, subset=["Avg Mesh Factor", "Max Mesh Factor"])
+        .map(highlight_max_wait, subset=["Max Wait Steps"])
+        .map(highlight_shortage, subset=["Avg Shortage kW", "Max Shortage kW"])
+        .map(highlight_factor, subset=["Avg Mesh Factor", "Max Mesh Factor"])
         .format({
             "Avg Wait Steps": "{:.2f}",
             "Avg Shortage kW": "{:.1f}",
