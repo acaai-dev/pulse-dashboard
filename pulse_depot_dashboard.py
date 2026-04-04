@@ -3054,7 +3054,7 @@ def style_override_timeline(df: pd.DataFrame):
 
     return (
         df.style
-        .applymap(color_override, subset=["operator_override_mode"])
+        .map(color_override, subset=["operator_override_mode"])
         .format({
             "grid_power_kw": "{:.1f}",
             "battery_soc_kwh": "{:.1f}",
